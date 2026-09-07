@@ -1,0 +1,91 @@
+"""Which build this is, and what that build is allowed to contain.
+
+`manifest` is the boundary and the scanner that proves it: which code was shipped at all.
+`licence` is the narrower question of what this customer may do with it, and the safe mode a
+desk drops into when the answer stops being established. Neither decides what the person at
+the desk may do — that is their role, in `core.do.tokens`.
+"""
+
+from __future__ import annotations
+
+from core.editions.licence import (
+    CAPABILITY_MODULES,
+    READ_ONLY_CAPABILITIES,
+    SAFE_MODE_SKILLS,
+    SEALING_SKILL,
+    Licence,
+    LicenceExpired,
+    LicenceInvalid,
+    LicenceProblem,
+    LicenceState,
+    LicenceWrongStation,
+    SafeMode,
+    capabilities_in_edition,
+    effective_capabilities,
+    load_licence,
+    sign_licence,
+)
+from core.editions.manifest import (
+    DEVELOPER,
+    INDUSTRIAL,
+    MANIFESTS,
+    STAMP_MODULE,
+    TOP_LEVEL_PACKAGES,
+    WORKSHOP,
+    BuildStamp,
+    Edition,
+    EditionManifest,
+    EditionViolation,
+    ImportSite,
+    UnstampedBuild,
+    assert_manifest,
+    current_edition,
+    current_stamp,
+    fail_closed_sites,
+    first_party,
+    reachable,
+    read_stamp,
+    scan_import_graph,
+    stamp_path,
+    violations,
+)
+
+__all__ = [
+    "CAPABILITY_MODULES",
+    "DEVELOPER",
+    "INDUSTRIAL",
+    "MANIFESTS",
+    "READ_ONLY_CAPABILITIES",
+    "SAFE_MODE_SKILLS",
+    "SEALING_SKILL",
+    "STAMP_MODULE",
+    "TOP_LEVEL_PACKAGES",
+    "WORKSHOP",
+    "BuildStamp",
+    "Edition",
+    "EditionManifest",
+    "EditionViolation",
+    "ImportSite",
+    "Licence",
+    "LicenceExpired",
+    "LicenceInvalid",
+    "LicenceProblem",
+    "LicenceState",
+    "LicenceWrongStation",
+    "SafeMode",
+    "UnstampedBuild",
+    "assert_manifest",
+    "capabilities_in_edition",
+    "current_edition",
+    "current_stamp",
+    "effective_capabilities",
+    "fail_closed_sites",
+    "first_party",
+    "load_licence",
+    "reachable",
+    "read_stamp",
+    "scan_import_graph",
+    "sign_licence",
+    "stamp_path",
+    "violations",
+]

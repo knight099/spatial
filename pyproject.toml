@@ -1,0 +1,121 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spatial"
+version = "0.1.0"
+description = "Deterministic spatial computing platform foundation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "pydantic>=2.8,<3",
+  "pydantic-settings>=2.4,<3",
+  "numpy>=2.0,<3",
+  "opencv-python>=4.10,<5",
+]
+
+[project.optional-dependencies]
+# `websockets` is here for the commissioning smoke suite only: it is the one suite that talks to a
+# *running* station over a real socket rather than through starlette's TestClient.
+dev = ["pytest>=8.3,<9", "pytest-asyncio>=0.24,<1", "httpx>=0.27,<1", "ruff>=0.6,<1", "mypy>=1.11,<2", "websockets>=13,<16"]
+vision = ["ultralytics>=8.3,<9"]
+hands = ["mediapipe>=0.10.21,<0.11"]
+gemini = ["google-genai>=1.0,<2"]
+# Voice. Nothing here is a default dependency: the listen pipeline runs its whole
+# test suite on fakes, and a desk that was never commissioned for voice should not
+# download a keyword model or a speech model to start the server.
+voice = [
+    "pvporcupine>=3.0,<4",
+    "faster-whisper>=1.0,<2",
+    "piper-tts>=1.2,<2",
+    # Capture, added by Stage 5.95 Task 1. In this extra rather than the base
+    # dependencies because it binds PortAudio, and the suite must run on a machine with
+    # no microphone and no audio stack at all.
+    "sounddevice>=0.4.6,<0.6",
+]
+database = ["sqlalchemy>=2.0,<3", "psycopg[binary]>=3.2,<4", "pymongo>=4.10,<5"]
+# CAD import. Not a default dependency: a desk commissioned with pre-extracted part
+# outlines never reads a mesh, and the whole suite runs on JSON outline fixtures.
+cad = ["trimesh>=4.4,<5"]
+# Non-QR symbol decoding. Both wrap a native library (`libzbar`, `libdmtx`), so neither
+# installs from a wheel alone on every machine, and a station that identifies units by QR
+# never needs either. QR itself is in OpenCV, which is already a default dependency, so the
+# whole suite scans without this extra.
+scan = ["pyzbar>=0.1.9,<0.2", "pylibdmtx>=0.1.10,<0.2"]
+# Casting a host window onto the desk. Not a default dependency, and not present in the
+# industrial artefact at all: screen capture needs a permission a person grants outside this
+# process, and `core/cast/` runs its whole suite on `FakeCaptureSource`.
+cast = ["mss>=9.0,<11"]
+# Signing and verifying app bundles. Not a default dependency: `core/sdk/bundle.py` — the packing,
+# the size limits, the traversal rules and tamper detection — runs its whole suite against a
+# stdlib HMAC stand-in for the `BundleSigner` Protocol, and a station that never installs a
+# third-party app should not carry a signature library. `core.sdk.signing` imports it inside the
+# functions that need it and raises `SigningUnavailable` naming this extra when it is absent.
+sdk = ["cryptography>=44,<49"]
+# Computer use: the per-platform accessibility APIs `providers/accessibility/` binds, and the
+# per-platform pointer drivers `providers/pointer/` binds. Not a default dependency and not
+# present in the industrial artefact at all — `core.computer` is excluded from that build, so
+# the extra would install a binding for a package that is not there. `pyobjc` is macOS-only
+# and needs an Accessibility permission a person grants outside this process; `pyatspi` is
+# Linux-only and needs a session bus. Both are imported inside the function that needs them and
+# raise naming this extra when absent, so the whole suite runs on `FakeAccessibilityTree` and
+# `FakePointer` with neither installed.
+# Talking to a browser over its debugging port. Not a default dependency and not present in the
+# industrial artefact — `providers.browser` is excluded from that build. One library, and the
+# smallest one that can do it: the DevTools Protocol is JSON over a WebSocket, so the adapter needs
+# a WebSocket client and nothing else. Deliberately *not* a browser automation framework — one of
+# those ships its own browser binaries and can launch them, and `computer.launch_app` is the only
+# thing in this tree that may start a process. `websockets` also appears in `dev` for the
+# commissioning smoke suite; it is repeated here rather than shared, because a production feature
+# must not rest on a development extra being installed.
+browser = ["websockets>=13,<16"]
+computer = ["pyobjc-framework-ApplicationServices>=10.3,<12; sys_platform == 'darwin'", "pyobjc-framework-Quartz>=10.3,<12; sys_platform == 'darwin'", "pyatspi>=2.46,<3; sys_platform == 'linux'"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "devices", "apps"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+# The smoke suite needs a real camera, projector, bench and commissioned principal, so it is
+# deselected here and run on the station with `python3 -m pytest -q -s -m smoke`. Without the
+# hardware it fails and says what is missing; it never passes by not looking.
+markers = ["smoke: on-station commissioning checks; needs real hardware"]
+# Deselected, not skipped. A skip inside the suite would read as coverage on every CI run.
+addopts = "-m 'not smoke'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# A built edition is a copy of this tree, so linting it would report every finding twice and
+# a stale artefact would report findings that are no longer in the source. `dist/` is what
+# `scripts/build_edition.py --out dist/` writes by default.
+extend-exclude = ["dist"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true
+# `dist/` for the reason above, and more sharply: it holds a second `core` and a second
+# `apps`, and mypy refuses a duplicate module name.
+exclude = ["apps/spatial-web", "dist"]
+# `spikes/` deliberately has no `__init__.py` — a top-level package there would break
+# `tests/test_stage6a_import_graph.py::test_the_top_level_package_set_is_the_tree`, which
+# asserts the package set *is* the shipped tree. Without this flag mypy finds each spike
+# module twice, once as `handmouse` and once as `spikes.hand_mouse.handmouse`, and refuses
+# the duplicate. Anchoring package names at the repository root settles which one it is.
+explicit_package_bases = true
+mypy_path = "."
+
+# The branch forbids `Any` in production code, and check_untyped_defs alone says
+# nothing about it: a bare `list` or `ndarray` annotation is three implicit `Any`s
+# that mypy accepted silently. These two flags are what actually check the
+# constraint, so they are on for the production trees. `tests` follows in a later
+# stage; parameterising the suite's fixtures is not this stage's work.
+[[tool.mypy.overrides]]
+module = ["apps.*", "core.*"]
+disallow_any_generics = true
+disallow_untyped_defs = true

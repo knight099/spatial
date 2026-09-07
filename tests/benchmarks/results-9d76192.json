@@ -1,0 +1,483 @@
+{
+  "commit": "9d76192",
+  "desk_p95_mm": 6.0,
+  "dwell_ms": 320.0,
+  "key_pitch_mm": 24.0,
+  "phrase_count": 25,
+  "runs": {
+    "jitter_4mm": {
+      "corrections_needed": 8,
+      "corrections_offered": 8,
+      "mean_character_error_rate": 0.0122,
+      "mean_wpm": 13.48,
+      "phrases": [
+        {
+          "character_error_rate": 0.0,
+          "phrase": "open the valve assembly drawing",
+          "typed": "open the valve assembly drawing",
+          "wpm": 13.79
+        },
+        {
+          "character_error_rate": 0.0312,
+          "phrase": "serial number four seven two one",
+          "typed": "serial number four seve two one",
+          "wpm": 13.37
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "mark the bracket as reworked",
+          "typed": "mark the bracket as reworked",
+          "wpm": 13.64
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "show me the previous step again",
+          "typed": "show me the previous step again",
+          "wpm": 12.8
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "the gasket is missing from the tray",
+          "typed": "the gasket is missing from the tray",
+          "wpm": 14.03
+        },
+        {
+          "character_error_rate": 0.0345,
+          "phrase": "scan the label on the housing",
+          "typed": "scn the label on the housing",
+          "wpm": 12.94
+        },
+        {
+          "character_error_rate": 0.1379,
+          "phrase": "this bolt is the wrong length",
+          "typed": "this bot s the wrin length",
+          "wpm": 12.32
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "record a defect on the left panel",
+          "typed": "record a defect on the left panel",
+          "wpm": 13.26
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "put the drawing on the bench",
+          "typed": "put the drawing on the bench",
+          "wpm": 14.74
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "close the panel and start again",
+          "typed": "close the panel and start again",
+          "wpm": 12.05
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "the torque wrench is not here",
+          "typed": "the torque wrench is not here",
+          "wpm": 13.94
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "confirm the seal on this unit",
+          "typed": "confirm the seal on this unit",
+          "wpm": 13.61
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "the part number does not match",
+          "typed": "the part number does not match",
+          "wpm": 13.55
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "move the note to the right",
+          "typed": "move the note to the right",
+          "wpm": 14.31
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "next step please and then wait",
+          "typed": "next step please and then wait",
+          "wpm": 13.11
+        },
+        {
+          "character_error_rate": 0.0312,
+          "phrase": "the fixture is loose again today",
+          "typed": "the fixture is loose again tday",
+          "wpm": 12.83
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "hold the guard while it settles",
+          "typed": "hold the guard while it settles",
+          "wpm": 13.95
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "the camera cannot see the corner",
+          "typed": "the camera cannot see the corner",
+          "wpm": 13.65
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "type the batch code from the box",
+          "typed": "type the batch code from the box",
+          "wpm": 14.01
+        },
+        {
+          "character_error_rate": 0.0345,
+          "phrase": "send the record to the office",
+          "typed": "sed the record to the office",
+          "wpm": 13.21
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "the desk is showing the wrong step",
+          "typed": "the desk is showing the wrong step",
+          "wpm": 13.48
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "check the bearing for play",
+          "typed": "check the bearing for play",
+          "wpm": 13.68
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "open the second window on the desk",
+          "typed": "open the second window on the desk",
+          "wpm": 13.19
+        },
+        {
+          "character_error_rate": 0.0357,
+          "phrase": "the light is too dim to read",
+          "typed": "the lght is too dim to read",
+          "wpm": 13.85
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "count the washers in the small tray",
+          "typed": "count the washers in the small tray",
+          "wpm": 13.71
+        }
+      ]
+    },
+    "jitter_6mm": {
+      "corrections_needed": 73,
+      "corrections_offered": 62,
+      "mean_character_error_rate": 0.1216,
+      "mean_wpm": 12.65,
+      "phrases": [
+        {
+          "character_error_rate": 0.129,
+          "phrase": "open the valve assembly drawing",
+          "typed": "open the vavr asembly drawig",
+          "wpm": 12.43
+        },
+        {
+          "character_error_rate": 0.0938,
+          "phrase": "serial number four seven two one",
+          "typed": "srial numbe four seveb two one",
+          "wpm": 12.97
+        },
+        {
+          "character_error_rate": 0.2143,
+          "phrase": "mark the bracket as reworked",
+          "typed": "mark the aket a rewred",
+          "wpm": 10.76
+        },
+        {
+          "character_error_rate": 0.0323,
+          "phrase": "show me the previous step again",
+          "typed": "show me the revious step again",
+          "wpm": 12.44
+        },
+        {
+          "character_error_rate": 0.1714,
+          "phrase": "the gasket is missing from the tray",
+          "typed": "rhe gasket i msing fom te tray",
+          "wpm": 12.12
+        },
+        {
+          "character_error_rate": 0.2069,
+          "phrase": "scan the label on the housing",
+          "typed": "n the lael ln th housing",
+          "wpm": 11.13
+        },
+        {
+          "character_error_rate": 0.2069,
+          "phrase": "this bolt is the wrong length",
+          "typed": "tjis bomt s the wrinf lngth",
+          "wpm": 12.79
+        },
+        {
+          "character_error_rate": 0.0606,
+          "phrase": "record a defect on the left panel",
+          "typed": "reclrd a defecy on the left panel",
+          "wpm": 13.21
+        },
+        {
+          "character_error_rate": 0.1429,
+          "phrase": "put the drawing on the bench",
+          "typed": "out the drawig onthe bech",
+          "wpm": 13.18
+        },
+        {
+          "character_error_rate": 0.129,
+          "phrase": "close the panel and start again",
+          "typed": "cloe the oanel and stat gain",
+          "wpm": 10.79
+        },
+        {
+          "character_error_rate": 0.1034,
+          "phrase": "the torque wrench is not here",
+          "typed": "the torque weeench is not hwre",
+          "wpm": 14.46
+        },
+        {
+          "character_error_rate": 0.1379,
+          "phrase": "confirm the seal on this unit",
+          "typed": "confirm te sl on thisunit",
+          "wpm": 11.75
+        },
+        {
+          "character_error_rate": 0.1667,
+          "phrase": "the part number does not match",
+          "typed": "th pat numb dos not match",
+          "wpm": 11.28
+        },
+        {
+          "character_error_rate": 0.0,
+          "phrase": "move the note to the right",
+          "typed": "move the note to the right",
+          "wpm": 14.29
+        },
+        {
+          "character_error_rate": 0.1,
+          "phrase": "next step please and then wait",
+          "typed": "next step \nlease andtben wait",
+          "wpm": 12.64
+        },
+        {
+          "character_error_rate": 0.0938,
+          "phrase": "the fixture is loose again today",
+          "typed": "the ficture is llose again tday",
+          "wpm": 12.86
+        },
+        {
+          "character_error_rate": 0.0323,
+          "phrase": "hold the guard while it settles",
+          "typed": "hold the guard while ot settles",
+          "wpm": 13.98
+        },
+        {
+          "character_error_rate": 0.0938,
+          "phrase": "the camera cannot see the corner",
+          "typed": "thebcmers cannot see the corner",
+          "wpm": 13.21
+        },
+        {
+          "character_error_rate": 0.1562,
+          "phrase": "type the batch code from the box",
+          "typed": "type the btch cde from jebox",
+          "wpm": 12.29
+        },
+        {
+          "character_error_rate": 0.069,
+          "phrase": "send the record to the office",
+          "typed": "semd the record to the offic",
+          "wpm": 13.13
+        },
+        {
+          "character_error_rate": 0.1176,
+          "phrase": "the desk is showing the wrong step",
+          "typed": "the desk is sowinv the wrong seo",
+          "wpm": 12.74
+        },
+        {
+          "character_error_rate": 0.1538,
+          "phrase": "check the bearing for play",
+          "typed": "check the beatingbror plau",
+          "wpm": 13.62
+        },
+        {
+          "character_error_rate": 0.0294,
+          "phrase": "open the second window on the desk",
+          "typed": "ope the second window on the desk",
+          "wpm": 12.82
+        },
+        {
+          "character_error_rate": 0.1429,
+          "phrase": "the light is too dim to read",
+          "typed": "thr locht is too dil to read",
+          "wpm": 14.34
+        },
+        {
+          "character_error_rate": 0.2571,
+          "phrase": "count the washers in the small tray",
+          "typed": "coubt hesashersin t smll tra",
+          "wpm": 10.96
+        }
+      ]
+    },
+    "jitter_8mm": {
+      "corrections_needed": 107,
+      "corrections_offered": 82,
+      "mean_character_error_rate": 0.2965,
+      "mean_wpm": 11.63,
+      "phrases": [
+        {
+          "character_error_rate": 0.3548,
+          "phrase": "open the valve assembly drawing",
+          "typed": "pen the \ncrasddmbl drawikg",
+          "wpm": 11.46
+        },
+        {
+          "character_error_rate": 0.3438,
+          "phrase": "serial number four seven two one",
+          "typed": "stial mbt our sevrb tw oe",
+          "wpm": 10.92
+        },
+        {
+          "character_error_rate": 0.4286,
+          "phrase": "mark the bracket as reworked",
+          "typed": "mak gh hfaxkeaaa eewiried",
+          "wpm": 12.16
+        },
+        {
+          "character_error_rate": 0.2258,
+          "phrase": "show me the previous step again",
+          "typed": "show me the \nrrrrvius step agn",
+          "wpm": 12.47
+        },
+        {
+          "character_error_rate": 0.4286,
+          "phrase": "the gasket is missing from the tray",
+          "typed": "rhebwket iz modg ffom tyw tay",
+          "wpm": 11.68
+        },
+        {
+          "character_error_rate": 0.3448,
+          "phrase": "scan the label on the housing",
+          "typed": "axn he lave lj thr vousing",
+          "wpm": 12.06
+        },
+        {
+          "character_error_rate": 0.3103,
+          "phrase": "this bolt is the wrong length",
+          "typed": "tjis bom sthe wrinf lnfth",
+          "wpm": 11.78
+        },
+        {
+          "character_error_rate": 0.3333,
+          "phrase": "record a defect on the left panel",
+          "typed": "wlrd a fec on he lefpael",
+          "wpm": 9.48
+        },
+        {
+          "character_error_rate": 0.3571,
+          "phrase": "put the drawing on the bench",
+          "typed": "outthr drawi govthe ebc",
+          "wpm": 12.14
+        },
+        {
+          "character_error_rate": 0.3548,
+          "phrase": "close the panel and start again",
+          "typed": "clpae te abl anx sat qgai",
+          "wpm": 9.56
+        },
+        {
+          "character_error_rate": 0.2414,
+          "phrase": "the torque wrench is not here",
+          "typed": "he gorque wermchbis not hwre",
+          "wpm": 13.42
+        },
+        {
+          "character_error_rate": 0.1724,
+          "phrase": "confirm the seal on this unit",
+          "typed": "confirm tje srL on thisunit",
+          "wpm": 12.59
+        },
+        {
+          "character_error_rate": 0.4,
+          "phrase": "the part number does not match",
+          "typed": "thd pet umrt dorw not ah",
+          "wpm": 10.76
+        },
+        {
+          "character_error_rate": 0.2308,
+          "phrase": "move the note to the right",
+          "typed": "ve the no tothe righg",
+          "wpm": 11.54
+        },
+        {
+          "character_error_rate": 0.3,
+          "phrase": "next step please and then wait",
+          "typed": "netstep\nleade anbtbej wait",
+          "wpm": 11.26
+        },
+        {
+          "character_error_rate": 0.2188,
+          "phrase": "the fixture is loose again today",
+          "typed": "th fcture is llose qgai tday",
+          "wpm": 11.57
+        },
+        {
+          "character_error_rate": 0.129,
+          "phrase": "hold the guard while it settles",
+          "typed": "hold the gurdwhile ot settlws",
+          "wpm": 13.15
+        },
+        {
+          "character_error_rate": 0.2188,
+          "phrase": "the camera cannot see the corner",
+          "typed": "hebcmers annot see the core",
+          "wpm": 11.45
+        },
+        {
+          "character_error_rate": 0.25,
+          "phrase": "type the batch code from the box",
+          "typed": "tpe gh btch cpde from gjevbox",
+          "wpm": 12.69
+        },
+        {
+          "character_error_rate": 0.1724,
+          "phrase": "send the record to the office",
+          "typed": "semx the record  the offic",
+          "wpm": 12.14
+        },
+        {
+          "character_error_rate": 0.2647,
+          "phrase": "the desk is showing the wrong step",
+          "typed": "the dek is yowinv the wrot reo",
+          "wpm": 11.96
+        },
+        {
+          "character_error_rate": 0.2308,
+          "phrase": "check the bearing for play",
+          "typed": "check the eatintbror plau",
+          "wpm": 13.01
+        },
+        {
+          "character_error_rate": 0.2647,
+          "phrase": "open the second window on the desk",
+          "typed": "j he decond winw on the esk",
+          "wpm": 10.49
+        },
+        {
+          "character_error_rate": 0.3214,
+          "phrase": "the light is too dim to read",
+          "typed": "thr lc is oo dl to rad",
+          "wpm": 11.2
+        },
+        {
+          "character_error_rate": 0.5143,
+          "phrase": "count the washers in the small tray",
+          "typed": "cubhebahdrzn tyd snll tat",
+          "wpm": 9.75
+        }
+      ]
+    }
+  }
+}

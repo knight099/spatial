@@ -1,0 +1,23 @@
+from collections.abc import AsyncIterator
+from datetime import datetime
+from typing import Protocol
+
+import numpy as np
+
+
+class RGBDFrame(Protocol):
+    timestamp: datetime
+    rgb: np.ndarray
+    depth: np.ndarray
+
+
+class RGBDCamera(Protocol):
+    id: str
+
+    async def start(self) -> None: ...
+    async def stop(self) -> None: ...
+    async def frames(self) -> AsyncIterator[RGBDFrame]: ...
+    def get_rgb_frame(self) -> np.ndarray | None: ...
+    def get_depth_frame(self) -> np.ndarray | None: ...
+    def get_intrinsics(self) -> dict[str, float | int]: ...
+    def get_point_cloud(self) -> np.ndarray: ...

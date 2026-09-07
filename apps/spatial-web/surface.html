@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Spatial surface</title>
+    <style>
+      /* The kiosk has no window chrome and no scrollbar: a projector surrounded by a
+         white margin, or shifted by a scrollbar's width, is a warp that lands wrong on
+         the desk. `#app` fills the viewport so `tests/kiosk.spec.ts` can measure it —
+         `#surface-root` is warped, so its own box is never the viewport's. */
+      html, body { margin: 0; padding: 0; background: #000; overflow: hidden; height: 100%; }
+      #app { position: absolute; inset: 0; overflow: hidden; }
+      #surface-root { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/surface/main.tsx"></script>
+  </body>
+</html>

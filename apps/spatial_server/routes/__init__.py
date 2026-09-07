@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+from fastapi import FastAPI
+
+from apps.spatial_server.routes import (
+    agent,
+    agent_state,
+    calibration,
+    camera,
+    cast,
+    computer,
+    desk,
+    devices,
+    diagnostics,
+    do,
+    edition,
+    events,
+    fusion,
+    guidance,
+    health,
+    interaction,
+    listen,
+    proactive,
+    projection,
+    provision,
+    records,
+    room,
+    room_point_clouds,
+    room_scan,
+    scene,
+    shell,
+    surface,
+    understanding,
+    verify,
+    vision,
+    workflow,
+    world,
+)
+
+_MODULES = (
+    health,
+    events,
+    world,
+    room,
+    room_scan,
+    room_point_clouds,
+    calibration,
+    workflow,
+    agent,
+    devices,
+    scene,
+    surface,
+    projection,
+    diagnostics,
+    interaction,
+    desk,
+    records,
+    camera,
+    vision,
+    do,
+    provision,
+    listen,
+    guidance,
+    shell,
+    cast,
+    verify,
+    understanding,
+    edition,
+    agent_state,
+    computer,
+    fusion,
+    proactive,
+)
+
+
+def register_routes(app: FastAPI) -> None:
+    for module in _MODULES:
+        app.include_router(module.router)

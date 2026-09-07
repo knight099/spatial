@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+.env
+
+# build caches and test artifacts: regenerated on every run, so tracking them
+# would leave the working tree permanently dirty
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# model weights
+*.pt
+
+# secrets a commissioned desk writes for itself: password hashes for the people who may
+# approve things, and the key that signs its capability tokens and its production records
+configs/do-credentials.json
+configs/do-token-secret
+configs/do-audit.jsonl
+
+# agent orchestration scratch
+.superpowers/
+
+# MediaPipe Tasks bundles, fetched by scripts/fetch_models.py. Binaries with a CDN for
+# provenance: never committed, for the reason `*.pt` never is.
+*.task
+models/

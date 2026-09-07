@@ -1,0 +1,13 @@
+services:
+  spatial-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ..:/workspace
+    environment:
+      SPATIAL_SIMULATION: "true"
+      SPATIAL_LOG_LEVEL: INFO
+

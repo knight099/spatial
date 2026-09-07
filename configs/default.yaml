@@ -1,0 +1,15 @@
+camera:
+  type: simulated
+  device_id: default
+  rgb_resolution: [640, 480]
+  depth_resolution: [640, 480]
+  fps: 30
+projector:
+  type: simulated
+  projector_id: default
+  resolution: [1920, 1080]
+  refresh_rate: 60
+tracking:
+  detection_fps: 10
+  tracking_fps: 30
+

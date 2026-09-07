@@ -1,0 +1,27 @@
+{
+  "id": "stale_gasket",
+  "number": "V100-004-B",
+  "name": "Gasket, superseded drawing",
+  "outline_mm": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      30.0,
+      0.0
+    ],
+    [
+      30.0,
+      30.0
+    ],
+    [
+      0.0,
+      30.0
+    ]
+  ],
+  "nominal_size_mm": [
+    34.0,
+    30.0
+  ]
+}

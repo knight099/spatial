@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The macOS half of the appliance boot. Installed as a LaunchAgent, not a LaunchDaemon:
+  the kiosk browser needs an Aqua session, and a daemon has none. That also settles the
+  "not root" requirement structurally rather than by a key — a LaunchAgent runs as the
+  logged-in user, and this station auto-logs-in as a non-admin `spatial` account. See
+  docs/commissioning.md.
+
+    sudo install -m 644 packaging/com.spatial.desk.plist /Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u spatial) /Library/LaunchAgents/com.spatial.desk.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.spatial.desk</string>
+
+  <!--
+    `sh -c` with a pipe into `logger`, rather than ProgramArguments straight to the
+    script: launchd sends a job's stdout nowhere unless it is given a file path, and a
+    log file the appliance appends to forever is what this stage is trying not to ship.
+    `logger` puts it in the unified log, where a `log show` predicate on the `spatial`
+    sender finds it. The cost is that launchd supervises the shell rather than uvicorn;
+    KeepAlive still restarts the pipeline when it exits.
+  -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>exec /opt/spatial/packaging/appliance-boot.sh 2&gt;&amp;1 | /usr/bin/logger -t spatial</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/opt/spatial</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>SPATIAL_SIMULATION</key>
+    <string>0</string>
+    <!--
+      One variable, two readers: surface-up.sh opens the kiosk on this display, and the
+      server reads it as Settings.projector_display_index. Pin it per station.
+    -->
+    <key>SPATIAL_PROJECTOR_DISPLAY_INDEX</key>
+    <string>1</string>
+    <!-- ~/Library/Application Support/spatial: an Agent has no /var/lib to write to. -->
+    <key>SPATIAL_STATE_DIR</key>
+    <string>/Users/spatial/Library/Application Support/spatial</string>
+    <key>SPATIAL_DATABASE_URL</key>
+    <string>sqlite:////Users/spatial/Library/Application Support/spatial/spatial.db</string>
+    <key>SPATIAL_CALIBRATION_DIRECTORY</key>
+    <string>/Users/spatial/Library/Application Support/spatial/calibration</string>
+    <!--
+      launchd stops restarting a job only when it exits *successfully*, so the crash-loop
+      guard in appliance-boot.sh has to exit 0 here to be heard at all. It logs the loop
+      loudly first; on Linux the same guard exits 78 and leaves the unit `failed`.
+    -->
+    <key>SPATIAL_CRASH_LOOP_EXIT</key>
+    <string>0</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Restart on failure only: a clean stop is an operator's decision, not a crash. -->
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+
+  <!-- launchd's backoff. Ten seconds between restarts, so a loop is legible in the log. -->
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <key>ProcessType</key>
+  <string>Interactive</string>
+</dict>
+</plist>

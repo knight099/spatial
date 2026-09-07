@@ -1,0 +1,154 @@
+{
+  "elements": [
+    {
+      "bounds": {
+        "h_mm": 110.0,
+        "w_mm": 160.0,
+        "x_mm": 200.0,
+        "y_mm": 150.0
+      },
+      "content": null,
+      "id": "shell-panel-note-1",
+      "interactive": true,
+      "kind": "rect",
+      "parent": null,
+      "style": {
+        "--shell-focused": "1",
+        "--shell-pinned": "0",
+        "--shell-role": "shell-body",
+        "background": "rgba(12, 12, 12, 0.82)",
+        "border-radius": "3px",
+        "box-shadow": "inset 0 0 0 2px rgb(127, 224, 127)"
+      },
+      "z": 100
+    },
+    {
+      "bounds": {
+        "h_mm": 24.0,
+        "w_mm": 160.0,
+        "x_mm": 200.0,
+        "y_mm": 150.0
+      },
+      "content": null,
+      "id": "shell-chrome-note-1",
+      "interactive": true,
+      "kind": "rect",
+      "parent": null,
+      "style": {
+        "--shell-focused": "1",
+        "--shell-role": "shell-chrome",
+        "background": "rgba(28, 28, 28, 0.92)",
+        "border-radius": "3px 3px 0 0"
+      },
+      "z": 101
+    },
+    {
+      "bounds": {
+        "h_mm": 24.0,
+        "w_mm": 136.0,
+        "x_mm": 200.0,
+        "y_mm": 150.0
+      },
+      "content": "Torque spec",
+      "id": "shell-title-note-1",
+      "interactive": false,
+      "kind": "text",
+      "parent": null,
+      "style": {
+        "--shell-role": "shell-title",
+        "color": "rgb(255, 255, 255)",
+        "font-size": "9px",
+        "font-weight": "600",
+        "overflow": "hidden",
+        "text-indent": "3px",
+        "white-space": "nowrap"
+      },
+      "z": 102
+    },
+    {
+      "bounds": {
+        "h_mm": 24.0,
+        "w_mm": 24.0,
+        "x_mm": 336.0,
+        "y_mm": 150.0
+      },
+      "content": null,
+      "id": "shell-close-note-1",
+      "interactive": true,
+      "kind": "rect",
+      "parent": null,
+      "style": {
+        "--shell-role": "shell-close",
+        "background": "rgba(170, 52, 52, 0.92)",
+        "border-radius": "0 3px 0 0",
+        "color": "rgb(255, 255, 255)",
+        "font-size": "9px",
+        "text-align": "center"
+      },
+      "z": 103
+    },
+    {
+      "bounds": {
+        "h_mm": 24.0,
+        "w_mm": 24.0,
+        "x_mm": 336.0,
+        "y_mm": 236.0
+      },
+      "content": null,
+      "id": "shell-resize-note-1",
+      "interactive": true,
+      "kind": "rect",
+      "parent": null,
+      "style": {
+        "--shell-role": "shell-resize",
+        "background": "rgba(120, 120, 120, 0.92)",
+        "border-radius": "0 0 3px 0"
+      },
+      "z": 103
+    },
+    {
+      "bounds": {
+        "h_mm": 12.0,
+        "w_mm": 160.0,
+        "x_mm": 200.0,
+        "y_mm": 174.0
+      },
+      "content": "38 Nm",
+      "id": "shell-content-note-1-line-0",
+      "interactive": false,
+      "kind": "text",
+      "parent": null,
+      "style": {
+        "--shell-role": "shell-note",
+        "color": "rgb(255, 255, 255)",
+        "font-size": "7px",
+        "overflow": "hidden",
+        "text-indent": "3px",
+        "white-space": "nowrap"
+      },
+      "z": 104
+    },
+    {
+      "bounds": {
+        "h_mm": 12.0,
+        "w_mm": 160.0,
+        "x_mm": 200.0,
+        "y_mm": 186.0
+      },
+      "content": "then 42 Nm",
+      "id": "shell-content-note-1-line-1",
+      "interactive": false,
+      "kind": "text",
+      "parent": null,
+      "style": {
+        "--shell-role": "shell-note",
+        "color": "rgb(255, 255, 255)",
+        "font-size": "7px",
+        "overflow": "hidden",
+        "text-indent": "3px",
+        "white-space": "nowrap"
+      },
+      "z": 104
+    }
+  ]
+}

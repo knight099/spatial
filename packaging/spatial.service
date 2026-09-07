@@ -1,0 +1,53 @@
+[Unit]
+Description=Spatial desk (server and projected surface)
+Documentation=file:/opt/spatial/docs/commissioning.md
+# The desk needs a graphical session for the kiosk browser and a network stack for the
+# camera; the server itself needs neither, so this is Wants, not Requires.
+After=network-online.target graphical.target
+Wants=network-online.target
+# A crash loop must be visible rather than silent: five starts in five minutes and the
+# unit stops as `failed`, which `systemctl status` and the journal both say plainly. An
+# unbounded Restart=always would leave a desk that reboots itself all day looking merely
+# slow. These two are [Unit] directives, not [Service] ones, since systemd 229.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+# Not root, and not a user with a home directory full of anything: the desk can write
+# files and launch processes through DoGateway, so the process holding that authority is
+# the one that must not be able to write outside its own state directory.
+User=spatial
+Group=spatial
+WorkingDirectory=/opt/spatial
+ExecStart=/opt/spatial/packaging/appliance-boot.sh
+Environment=SPATIAL_SIMULATION=0
+# One variable, two readers: `surface-up.sh` opens the kiosk on this display, and the
+# server reads it as `Settings.projector_display_index` when it adopts that display's
+# resolution. Pin it per station — "the first non-primary display" changes when someone
+# plugs in a monitor.
+Environment=SPATIAL_PROJECTOR_DISPLAY_INDEX=1
+# The tree is read-only to this process (ProtectSystem=strict below), so everything the
+# desk writes is redirected into the state directory: the database, the calibrations, and
+# the records a sealed unit is defensible by.
+Environment=SPATIAL_DATABASE_URL=sqlite:////var/lib/spatial/spatial.db
+Environment=SPATIAL_CALIBRATION_DIRECTORY=/var/lib/spatial/calibration
+# /var/lib/spatial, created and chowned to User= by systemd on first start.
+StateDirectory=spatial
+
+Restart=on-failure
+RestartSec=5
+
+# The journal, not a file. `journalctl -u spatial` is the whole of log retrieval.
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=spatial
+
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/var/lib/spatial
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,410 @@
+{
+  "id": "valve-assembly",
+  "revision": "C",
+  "title": "V-100 gate valve \u2014 final assembly",
+  "product": "V-100",
+  "parts": [
+    {
+      "id": "body",
+      "number": "V100-001",
+      "name": "Valve body",
+      "outline_mm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          90.0,
+          0.0
+        ],
+        [
+          90.0,
+          60.0
+        ],
+        [
+          0.0,
+          60.0
+        ]
+      ],
+      "nominal_size_mm": [
+        90.0,
+        60.0
+      ],
+      "marker_id": 11
+    },
+    {
+      "id": "seat",
+      "number": "V100-002",
+      "name": "Seat ring",
+      "outline_mm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          24.0,
+          0.0
+        ],
+        [
+          24.0,
+          24.0
+        ],
+        [
+          0.0,
+          24.0
+        ]
+      ],
+      "nominal_size_mm": [
+        24.0,
+        24.0
+      ],
+      "marker_id": 12
+    },
+    {
+      "id": "stem",
+      "number": "V100-003",
+      "name": "Stem",
+      "outline_mm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          8.0,
+          0.0
+        ],
+        [
+          8.0,
+          70.0
+        ],
+        [
+          0.0,
+          70.0
+        ]
+      ],
+      "nominal_size_mm": [
+        8.0,
+        70.0
+      ]
+    },
+    {
+      "id": "gasket",
+      "number": "V100-004",
+      "name": "Bonnet gasket",
+      "outline_mm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          0.0
+        ],
+        [
+          30.0,
+          30.0
+        ],
+        [
+          0.0,
+          30.0
+        ]
+      ],
+      "nominal_size_mm": [
+        30.0,
+        30.0
+      ]
+    },
+    {
+      "id": "bonnet",
+      "number": "V100-005",
+      "name": "Bonnet",
+      "outline_mm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          60.0,
+          0.0
+        ],
+        [
+          60.0,
+          26.0
+        ],
+        [
+          38.0,
+          26.0
+        ],
+        [
+          38.0,
+          40.0
+        ],
+        [
+          22.0,
+          40.0
+        ],
+        [
+          22.0,
+          26.0
+        ],
+        [
+          0.0,
+          26.0
+        ]
+      ],
+      "nominal_size_mm": [
+        60.0,
+        40.0
+      ],
+      "marker_id": 13
+    },
+    {
+      "id": "handwheel",
+      "number": "V100-006",
+      "name": "Handwheel",
+      "outline_mm": [
+        [
+          15.0,
+          0.0
+        ],
+        [
+          35.0,
+          0.0
+        ],
+        [
+          50.0,
+          15.0
+        ],
+        [
+          50.0,
+          35.0
+        ],
+        [
+          35.0,
+          50.0
+        ],
+        [
+          15.0,
+          50.0
+        ],
+        [
+          0.0,
+          35.0
+        ],
+        [
+          0.0,
+          15.0
+        ]
+      ],
+      "nominal_size_mm": [
+        50.0,
+        50.0
+      ],
+      "marker_id": 14
+    }
+  ],
+  "steps": [
+    {
+      "id": "stage-body",
+      "ordinal": 1,
+      "title": "Stage the valve body",
+      "instruction": "Place the valve body on the bench with the inlet flange to your left.",
+      "parts": [
+        "body"
+      ],
+      "tool": null,
+      "callouts": [
+        {
+          "text": "Inlet flange to the left, or the stem will not clear the bonnet.",
+          "anchor_mm": [
+            45.0,
+            62.0
+          ],
+          "kind": "note"
+        }
+      ],
+      "expected_observation": {
+        "kind": "part_present",
+        "part_id": "body",
+        "region_mm": {
+          "x_mm": 40.0,
+          "y_mm": 40.0,
+          "w_mm": 120.0,
+          "h_mm": 90.0
+        }
+      },
+      "estimated_seconds": 30
+    },
+    {
+      "id": "fit-seat",
+      "ordinal": 2,
+      "title": "Fit the seat ring",
+      "instruction": "Seat the ring squarely in the body bore. Do not lubricate.",
+      "parts": [
+        "seat",
+        "body"
+      ],
+      "tool": "seat driver",
+      "callouts": [],
+      "expected_observation": {
+        "kind": "part_present",
+        "part_id": "seat"
+      },
+      "estimated_seconds": 60
+    },
+    {
+      "id": "measure-seat-depth",
+      "ordinal": 3,
+      "title": "Measure seat depth",
+      "instruction": "Measure from the body face to the seat shoulder.",
+      "parts": [
+        "seat"
+      ],
+      "tool": "depth gauge",
+      "callouts": [
+        {
+          "text": "12.0 mm \u00b10.2",
+          "anchor_mm": [
+            12.0,
+            26.0
+          ],
+          "kind": "measurement"
+        }
+      ],
+      "expected_observation": {
+        "kind": "measurement",
+        "part_id": "seat",
+        "target": 12.0,
+        "tolerance_mm": 0.2
+      },
+      "estimated_seconds": 90
+    },
+    {
+      "id": "insert-stem",
+      "ordinal": 4,
+      "title": "Insert the stem",
+      "instruction": "Lower the stem through the body until the disc engages the seat.",
+      "parts": [
+        "stem"
+      ],
+      "tool": null,
+      "callouts": [],
+      "expected_observation": {
+        "kind": "state_transition",
+        "part_id": "stem",
+        "from_state": "absent",
+        "to_state": "present",
+        "require_hand_withdrawn": true,
+        "within_s": 120.0
+      },
+      "estimated_seconds": 60
+    },
+    {
+      "id": "place-gasket",
+      "ordinal": 5,
+      "title": "Place the bonnet gasket",
+      "instruction": "Lay the gasket on the body face, holes aligned with the studs.",
+      "parts": [
+        "gasket"
+      ],
+      "tool": null,
+      "callouts": [],
+      "expected_observation": {
+        "kind": "part_present",
+        "part_id": "gasket"
+      },
+      "estimated_seconds": 45
+    },
+    {
+      "id": "fit-bonnet",
+      "ordinal": 6,
+      "title": "Fit the bonnet",
+      "instruction": "Lower the bonnet over the stem and onto the studs.",
+      "parts": [
+        "bonnet",
+        "gasket"
+      ],
+      "tool": null,
+      "callouts": [],
+      "expected_observation": {
+        "kind": "part_present",
+        "part_id": "bonnet"
+      },
+      "estimated_seconds": 60,
+      "images": [
+        "bonnet-orientation"
+      ]
+    },
+    {
+      "id": "torque-bonnet",
+      "ordinal": 7,
+      "title": "Torque the bonnet nuts",
+      "instruction": "Torque all four nuts to 24 Nm in a crossing pattern.",
+      "parts": [
+        "bonnet"
+      ],
+      "tool": "torque wrench 24 Nm",
+      "callouts": [
+        {
+          "text": "Do not exceed 24 Nm. An over-torqued bonnet cracks the gasket and the valve leaks on test.",
+          "anchor_mm": [
+            30.0,
+            30.0
+          ],
+          "kind": "warning"
+        }
+      ],
+      "expected_observation": {
+        "kind": "count",
+        "part_id": "bonnet",
+        "target": 4.0
+      },
+      "estimated_seconds": 180
+    },
+    {
+      "id": "measure-stem-height",
+      "ordinal": 8,
+      "title": "Measure stem height",
+      "instruction": "Measure the stem projection above the bonnet with the valve fully closed.",
+      "parts": [
+        "stem",
+        "bonnet"
+      ],
+      "tool": "height gauge",
+      "callouts": [
+        {
+          "text": "41.5 mm \u00b10.3",
+          "anchor_mm": [
+            8.0,
+            74.0
+          ],
+          "kind": "measurement"
+        }
+      ],
+      "expected_observation": {
+        "kind": "measurement",
+        "part_id": "stem",
+        "target": 41.5,
+        "tolerance_mm": 0.3
+      },
+      "requires_approver": true,
+      "estimated_seconds": 120
+    },
+    {
+      "id": "fit-handwheel",
+      "ordinal": 9,
+      "title": "Fit the handwheel",
+      "instruction": "Fit the handwheel and nut, then confirm the valve strokes fully open and closed.",
+      "parts": [
+        "handwheel",
+        "stem"
+      ],
+      "tool": "13 mm spanner",
+      "callouts": [],
+      "expected_observation": {
+        "kind": "operator_confirm"
+      },
+      "estimated_seconds": 90
+    }
+  ]
+}
