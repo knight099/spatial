@@ -570,6 +570,7 @@ stop is engaged. `tests/test_stage13_gateway_path.py` pins that with the reason 
 | The gateway's signing key | `provision_runtime.read_token_secret` — the environment first, then the key a provisioned desk wrote for itself. Still no default: a shipped signing key would be the same as no signature |
 | The three Gemini clients | `providers_runtime.py` — `ProvidersMixin` |
 | Where a photograph or an evidence crop lives after a restart | `content_runtime.py` — `BrokeredContent` (a `ContentBackend` over a `FileBroker`, so no path and no name that is not a hash), `guidance_content_store`, `evidence_store`. Off unless `content_persistence_enabled`; two directories under `content_root`, and **not** the gateway's `files` root — a `files.read` handle must not resolve to a station's evidence |
+| Let Claude / ChatGPT use the desk over MCP | `apps/spatial_mcp/` (`python3 -m apps.spatial_mcp`, `docs/mcp.md`). It is a stdio MCP server and an HTTP *client* of this server: reads are open `GET`s, and acting is `run_skill` → `POST /api/do/execute` under its own principal (`mcp_principal_id` / `mcp_secret`). It refuses `consequential` skills and never calls the confirm route, so a model cannot approve itself. It imports nothing from `apps.spatial_server` and nothing from `core` except `core.config`. A new thing a model should draw is a `SkillSpec`, never a bridge tool |
 | A settings value | add a field to `core/config.py` `Settings` (`SPATIAL_` env prefix, `.env`) |
 
 Service helpers worth reading before writing a route: `services/calibration.py`

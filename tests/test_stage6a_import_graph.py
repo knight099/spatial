@@ -385,6 +385,9 @@ def test_the_artefact_is_commissionable_and_carries_no_station_secrets(artefact:
 #: an excluded module has to be looked at, and a rule that stopped pruning would fail here too.
 PRUNED = frozenset(
     {
+        # Drives the MCP bridge against a desk with a shell, so it imports `core.shell`, which
+        # the industrial build does not ship. The bridge itself imports nothing excluded.
+        "tests/test_mcp_bridge.py",
         "tests/test_phase4_vision.py",
         "tests/test_stage3_architecture.py",
         "tests/test_stage3_brokers.py",

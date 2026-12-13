@@ -301,6 +301,22 @@ is driven through a real gateway rather than by reaching into `PolicyEngine`'s p
 That completes the rewritten computer-use program except for Plan 01 (blocked by B3) and Plan 03's
 implementation.
 
+### `apps/spatial_mcp/` — the desk as an MCP *server* (2026-12-13)
+
+This is the opposite direction from Plan 03, which is still unbuilt. A stdio MCP server lets Claude
+Desktop, or ChatGPT through a relay, read the desk and act on it. It holds no authority of its own:
+
+- **Reads** are open `GET`s.
+- **Acting** is `run_skill`, which mints a token and calls `POST /api/do/execute` under the bridge's
+  own principal.
+- **`consequential` skills** are refused before execute, and the confirm route is never called, so a
+  model cannot approve itself.
+
+It has eight tools, no new dependency, and is covered by `tests/test_mcp_bridge.py`, which drives the
+real app end to end: a panel is opened, drawn into the scene, audited once, then undone. See
+[`mcp.md`](mcp.md). It is blocked by B2 like everything else that acts: until a desk is commissioned,
+the bridge reads and refuses to act.
+
 ### `spikes/hand_mouse/` — webcam hand control of the host, outside the platform
 
 Added 2026-09-06, at the operator's request, to answer questions no amount of reading settles: how far

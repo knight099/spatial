@@ -166,6 +166,16 @@ class Settings(BaseSettings):
     # Comma-separated capability names, or empty for "every capability this build has".
     # A licence only ever narrows what a role already granted (spec §11).
     do_licensed_capabilities: str = ""
+    # The MCP bridge (`python3 -m apps.spatial_mcp`): a separate process an MCP client such as
+    # Claude Desktop launches over stdio. It is an HTTP client of *this* server and acts only
+    # through `/api/do/*`, so it holds no authority of its own — a principal signs it in like any
+    # operator. Plain `http` is accepted only for a loopback host, because the secret travels in
+    # the login body. No default principal and no default secret: an unconfigured bridge reads
+    # the desk and refuses to act, saying which setting is missing.
+    mcp_desk_url: str = "http://127.0.0.1:8000"
+    mcp_principal_id: str = ""
+    mcp_secret: SecretStr | None = None
+    mcp_http_timeout_s: float = Field(default=10.0, gt=0.0)
     # Listening. Off until a desk is commissioned: a microphone that starts with the
     # server is not a decision an installer should discover after the fact.
     listen_enabled: bool = False
